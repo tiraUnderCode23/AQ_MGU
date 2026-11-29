@@ -4,9 +4,37 @@
 
 تنفيذ Evo مستقل في [AQnbtStore](https://github.com/tiraUnderCode23/AQnbtStore)، والهدف **NBT Evo / HU_NBT2 / ARMv7 / QNX 6.5**. يحفظ هذا الملف روابط التقدم؛ تطبيقات MGU وفهارسها وأصولها وحزمها لم تتغير.
 
-## نقطة الحفظ الحالية
+## أحدث متابعة للمحاكي والعمل
 
-نقطة التنفيذ [cb48ebf6](https://github.com/tiraUnderCode23/AQnbtStore/commit/cb48ebf6ce48d9f1c226dbf4a4aa4f69667b300e) محفوظة على فرعي `work/nbtevo-cloud-continuation-20261129` و`work/nbtevo-app-platform-20261129`. تضم 118 ملفًا فوق الدمج السابق `1ff94ece`، مع حفظ تاريخ Windows والسحابة. يبقى الفرع الرئيسي دون دمج لهذه الأعمال.
+حُفظت متابعة التشغيل في [4a51ef56](https://github.com/tiraUnderCode23/AQnbtStore/commit/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5) على فرعي العمل في AQnbtStore. أضيفت أدوات تحضير صور المالك وتشغيل Windows ومراقب HMI وإدخال iDrive وتغليف حزمة اختبار مستقلة. نجحت **23/23** اختبارات التحضير و**6/6** اختبارات المراقب؛ تحفظ البصمات حدود ما اختبرته الأدوات وما شُغّل داخل الضيف.
+
+النسخة العادية دون shader index أعادت إقلاع NBT Evo وعرض ID6 ودورة دوران/فتح/رجوع. بقي HMI حيًا عند آخر رصد بعد **418.1 ثانية من بدء الضيف**، و329.0 ثانية بعد علامة إطلاقه. حُفظت الجلسة على `http://127.0.0.1:18767/` على جهاز Windows، وأُوقفت واجهتا التحكم القديمتان بعد إثبات أنهما خاملتان ومملوكتان للمهمة. هذا عنوان جلسة محلية مؤرخة، وليس خدمة إنترنت.
+
+| مرحلة محاولة التطبيق | النتيجة |
+|---|---|
+| نقل AQTetris إلى الصورة المشتقة | SHA متحقق على المضيف بعد القراءة من الصورة |
+| قراءة الملفات داخل الضيف | أربعة ملفات عبر مساري Plugins، بالأحجام المتوقعة؛ دون checksum تشفيري داخل الضيف |
+| اكتشاف manifest | مثبت بسجل HMI |
+| قبول الإضافة | رفض صريح: `Plugin is not allowed` |
+| تحميل المكتبة وفتح التطبيق | لم يثبتا |
+| تعطل المحاولات ذات shader index | SIGSEGV مع التطبيق وبدونه؛ وجود Tetris ليس شرطًا لحدوثه |
+| المقارنة بالمضيف العادي | الشاشة ودورة iDrive تعملان باستخدام أداة التحكم والصور نفسها |
+| جودة الرسم | المستطيل الأبيض على العنصر المحدد باقٍ؛ تصحيح index لم يقبل بصريًا |
+
+راجعت دراسة القبول المراجع المجتمعية المثبتة. لم تجد إجراء تطوير موثقًا لقبول إضافة RA مستقلة على HMI 18-03 الحالي، ولا تحدد رسالة الرفض وحدها شهادة مفقودة أو خطأ ABI. بقيت هذه النتيجة منفصلة عن تعطل التشغيل. جميع الصور والملفات الأصلية محفوظة، ولم يتغير قرار قبول الإضافة.
+
+**توجيه المتابعة من المالك:** إبقاء المحاكي العادي العامل وتركيز الجهد على بناء تطبيقات NBT Evo بدل محاولات جديدة لتغيير بيئة المحاكي. يستمر نقل المصادر والواجهات والبناء واختبارات المنطق، مع تسجيل قبول HMI لكل تطبيق بصورة مستقلة.
+
+الأدلة:
+
+- [المحاكي: النتائج الحالية والجلسة المحتفظ بها](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/reports/WINDOWS_NATIVE_HOST_RESUME_AR.md).
+- [إيصال محاولة Tetris](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/reports/validation/windows-native-tetris-attempt-20261129.json)، [العزل الخالي من التطبيقات](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/reports/validation/windows-native-indexed-baseline-isolation-20261129.json)، و[المقارنة الناجحة](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/reports/validation/windows-native-unindexed-comparison-20261129.json).
+- [مراجعة الصور المستقلة](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/reports/validation/windows-native-restored-visual-review-20261129.json) و[بحث متطلب قبول الإضافات](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/reports/PLUGIN_ADMISSION_AR.md).
+- [أدوات التشغيل](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/tools/emulator/runtime.md)، [تحضير الصور](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/reports/OWNER_IMAGES_AR.md)، [أرشيف اختبارات التحضير](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/reports/validation/owner-preparation-20261129/manifest.json)، و[اختبارات المراقب](https://github.com/tiraUnderCode23/AQnbtStore/blob/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5/reports/validation/windows-native-observer-app-readback-tests-20261129.json).
+
+## نقطة بناء التطبيقات cb48ebf6
+
+نقطة بناء التطبيقات [cb48ebf6](https://github.com/tiraUnderCode23/AQnbtStore/commit/cb48ebf6ce48d9f1c226dbf4a4aa4f69667b300e) محفوظة على فرعي `work/nbtevo-cloud-continuation-20261129` و`work/nbtevo-app-platform-20261129`. تضم 118 ملفًا فوق الدمج السابق `1ff94ece`، مع حفظ تاريخ Windows والسحابة. يبقى الفرع الرئيسي دون دمج لهذه الأعمال.
 
 | البند | النتيجة المثبتة في نقطة الحفظ |
 |---|---|
@@ -53,5 +81,7 @@
 - [`1ff94ece`](https://github.com/tiraUnderCode23/AQnbtStore/commit/1ff94ece90a042e62cde5fdcbf81c4377c430c8d): دمج المسارين والتحقق على Windows وإقلاع QNX الأصلي وإثبات مصدر 18-03 المطابق.
 
 - [cb48ebf6](https://github.com/tiraUnderCode23/AQnbtStore/commit/cb48ebf6ce48d9f1c226dbf4a4aa4f69667b300e): بناء Backgammon ARM/QNX، والتحقق الحالي من النوى والأدلة، وتشغيل HMI وإثبات التنقل على Windows.
+
+- [4a51ef56](https://github.com/tiraUnderCode23/AQnbtStore/commit/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5): أدوات Windows القابلة لإعادة الاستخدام، وأدلة رفض الإضافة وعزل التعطل والعودة إلى جلسة HMI العاملة.
 
 مصدر النقل AQ_MGU مثبت عند `abb478abc1a187c2b26f7d8bd76ebb769b241b71`. لا يتضمن هذا التحديث أي تعديل لوظائف MGU.
