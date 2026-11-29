@@ -4,6 +4,25 @@
 
 تنفيذ Evo مستقل في [AQnbtStore](https://github.com/tiraUnderCode23/AQnbtStore)، والهدف **NBT Evo / HU_NBT2 / ARMv7 / QNX 6.5**. يحفظ هذا الملف روابط التقدم؛ تطبيقات MGU وفهارسها وأصولها وحزمها لم تتغير.
 
+## أحدث دفعة: Bimmer Pass وSystem Monitor — 29 نوفمبر 2026
+
+دُفعت نقطة التنفيذ [577cf326](https://github.com/tiraUnderCode23/AQnbtStore/commit/577cf3264b755a861b3e542c6ed0187ef34d93da) إلى فرعي العمل في AQnbtStore. تشمل 107 ملفات متغيرة، منها **83 ملفاً عاماً للتطبيقين الجديدين**. أصبح بالمشروع 11 نواة مختبرة و11 مكتبة ARM في ست حزم؛ عشرة تطبيقات من جرد المصدر وAQ Lights إضافي. يبقى كامل جرد الـ214 وقيود كل تطبيق محفوظاً.
+
+| التطبيق | الوظائف الحالية | اختبار Windows | مكتبة ARM / ZIP |
+|---|---|---|---|
+| AQVehiclePass | سجل الصيانة والملف والإطارات والعداد اليدوي، تحرير وحفظ وترحيل ونسخ احتياطية | 2/2 CTest؛ 11 مجموعة و16,748 تحققاً و611 حالة مقارنة، و12 اختباراً أصلياً | 637,124 / 468,249 بايت |
+| AQSystemMonitor | موائم QNX للذاكرة والعمليات وCPU والتاريخ، مع نقص القراءة والتقادم | 4/4 CTest؛ 359 تحققاً للنواة و16 للعامل و7 اختبارات UI ومطابقة المصدر | 592,536 / 449,173 بايت |
+
+بُنيت المكتبتان فعلياً على Windows باستخدام الأداة المشتركة المجمدة وSDK والمكتبات المطابقة، وحالتهما BUILT_AND_STATICALLY_VALIDATED. تحفظ كل حزمة المصدر والرخص وأدلة المترجم. أُصلحت دقة أرقام JSON في Pass وأزيل مسار التحويل الذي يغير locale داخل مكتبة GNU القديمة. وفي System Monitor فُصلت القراءة الجزئية عن انتهاء العملية، مع موائم QNX محدود وحقول غير متاحة معلنة لقياسات RSS/كل plugin/كل نواة.
+
+تسند [حالة المضيف](https://github.com/tiraUnderCode23/AQnbtStore/blob/577cf3264b755a861b3e542c6ed0187ef34d93da/apps/host-status.json) النتائج إلى خمسة تشغيلات مستقلة، مع بقاء التطبيقات التسعة السابقة وأدلتها دون تغيير. اجتازت [اختبارات الكتالوج الحالية](https://github.com/tiraUnderCode23/AQnbtStore/blob/577cf3264b755a861b3e542c6ed0187ef34d93da/reports/validation/standalone-apps/20261129-pass-monitor/catalog-tests/receipt.json) **32/32**، وتحقق [إيصال التكامل](https://github.com/tiraUnderCode23/AQnbtStore/blob/577cf3264b755a861b3e542c6ed0187ef34d93da/reports/validation/standalone-apps/20261129-pass-monitor/integration.json) من بصمات ملفات التطبيقين ومدخلاتهما ومخرجاتهما.
+
+أكد [فحص الجلسة عند 17:27 بتوقيت القدس](https://github.com/tiraUnderCode23/AQnbtStore/blob/577cf3264b755a861b3e542c6ed0187ef34d93da/reports/validation/windows-native-retained-status-pass-monitor-20261129.json) بقاء المحاكي العادي وHMI حيّاً بعد 6694.8 ثانية من الإقلاع. هذا فحص حالة؛ لا يثبت اختبار صورة أو تطبيق جديد. بقي قبول الإضافات على HMI متطلباً مفتوحاً بعد رفض Tetris الموثق. تشغيل التطبيقين وقراءة QNX والتخزين فيه ما زالت NOT_TESTED، ولا يوجد FULL_BOOT لجميع خدمات الوحدة أو اتصال بسيارة.
+
+المتابعة المحددة في [GOAL.md](https://github.com/tiraUnderCode23/AQnbtStore/blob/577cf3264b755a861b3e542c6ed0187ef34d93da/GOAL.md) تبدأ بوظيفة ethanol_mix اليدوية، ثم معاينة woodr_screenlab المحلية؛ أي هدف Evo جديد للشاشة يُسجل كإضافة. يليهما aref_carcare بعد موائم عدّاد للقراءة فقط مع شروط الحداثة. هذه مراجعة مصادر وليست نتائج بناء لهذه التطبيقات التالية.
+
+[تقرير الدفعة الكامل](https://github.com/tiraUnderCode23/AQnbtStore/blob/577cf3264b755a861b3e542c6ed0187ef34d93da/reports/VEHICLE_PASS_SYSTEM_MONITOR_AR.md) و[Draft PR #1](https://github.com/tiraUnderCode23/AQnbtStore/pull/1) يتيحان مراجعة العمل. يحدّث هذا الالتزام في AQ_MGU **هذه الوثيقة وحدها**؛ تبقى تطبيقات MGU وتوزيعاتها دون تعديل.
+
 ## أحدث متابعة للمحاكي والعمل
 
 حُفظت متابعة التشغيل في [4a51ef56](https://github.com/tiraUnderCode23/AQnbtStore/commit/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5) على فرعي العمل في AQnbtStore. أضيفت أدوات تحضير صور المالك وتشغيل Windows ومراقب HMI وإدخال iDrive وتغليف حزمة اختبار مستقلة. نجحت **23/23** اختبارات التحضير و**6/6** اختبارات المراقب؛ تحفظ البصمات حدود ما اختبرته الأدوات وما شُغّل داخل الضيف.
