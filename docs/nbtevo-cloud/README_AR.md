@@ -94,3 +94,19 @@
 أضيف كذلك [برنامج تحقق مستقل لنواة Backgammon](https://github.com/tiraUnderCode23/AQnbtStore/blob/af15e7b62f67f3fbe0c2e13e5e9a678005ce12d1/reports/validation/backgammon-qnx-core-probe-20261129/README_AR.md): 100,438 تحققاً على Windows، وELF ARM/QNX عادي مع CRT الأصلي دون تبعيات HMI. بُني وفُحص ساكناً، وحالته `NOT_RUN_ON_GUEST`؛ لا يمثل تحميل التطبيق داخل الوحدة.
 
 طبق توجيه المالك الأحدث بإبقاء المحاكي العادي العامل، وإيقاف تجارب الإقلاع والرسم الإضافية خلال هذه المرحلة، وتخصيص العمل لنقل التطبيقات ومراجعتها وبنائها. بدأ منفذا `ab_storage` و`bimmer_blocks` داخل AQnbtStore؛ ستضاف نتائج حزمتيهما عند حفظهما في نقطة مستقلة. يبقى هذا التحديث في AQ_MGU توثيق متابعة فقط، دون تعديل تطبيقاته أو توزيعها.
+
+
+## دفعة Storage Monitor وBimmer Blocks — 29 نوفمبر 2026
+
+حُفظت الدفعة في AQnbtStore عند [`9a82d6bc06af3bbcfe9d4b933d2d0550b875a496`](https://github.com/tiraUnderCode23/AQnbtStore/commit/9a82d6bc06af3bbcfe9d4b933d2d0550b875a496)، ودُفعت إلى فرعي العمل. تشمل 100 ملف متغير، منها 71 ملفاً عاماً للتطبيقين. [تقرير الدفعة](https://github.com/tiraUnderCode23/AQnbtStore/blob/9a82d6bc06af3bbcfe9d4b933d2d0550b875a496/reports/INDEPENDENT_APPS_BATCH_AR.md) يحفظ الوظائف والمصدر والرخص والقيود.
+
+| التطبيق | نتيجة Windows | مكتبة ARM | حزمة ZIP |
+|---|---|---:|---:|
+| AQStorage (`ab_storage`) | 4/4 CTest؛ حسابات المساحة والعامل وUI ومطابقة المصدر | 2,620,316 بايت | 982,907 بايت |
+| AQBimmerBlocks (`bimmer_blocks`) | 2/2 CTest؛ 7,155 تحققاً و3,080 حالة مقارنة بالمحرك الأصلي | 538,336 بايت | 385,276 بايت |
+
+بُني التطبيقان فعلياً على Windows لـARM/QNX باستخدام الأداة المجمدة والمكتبات الأصلية المطابقة. أصلحت المراجعة فشل تهيئة أدوات التزامن في Storage وإعادة محاولة حفظ أعلى نتيجة في Blocks. تحفظ [نتيجة التكامل](https://github.com/tiraUnderCode23/AQnbtStore/blob/9a82d6bc06af3bbcfe9d4b933d2d0550b875a496/reports/validation/standalone-apps/20261129/integration.json) بصمات الملفات والحزم، ونجحت [اختبارات الكتالوج الـ32](https://github.com/tiraUnderCode23/AQnbtStore/blob/9a82d6bc06af3bbcfe9d4b933d2d0550b875a496/reports/validation/standalone-apps/20261129/catalog-tests/receipt.json).
+
+أصبح العدد تسع نوى مختبرة وتسع مكتبات ARM: ثمانية تطبيقات من جرد المصدر وAQ Lights إضافي. تضم حالة المضيف ثلاثة إيصالات مستقلة؛ لم تُعد اختبارات التطبيقات السبعة غير المتغيرة ولم يُدّع تشغيل تجميعي جديد. يبقى قبول HMI وتشغيل التطبيقين `NOT_TESTED`. كذلك يبدأ Blocks فقط ببيانات سرعة حديثة موثوقة؛ موصلها لـNBT Evo غير مثبت، فلا يختلق التطبيق سرعة صفر.
+
+بقي المحاكي العادي العامل، وبدأت مراجعة Bimmer Pass للبيانات اليدوية والصيانة والإطارات، وSystem Monitor بقارئ QNX فعلي. جميع التغييرات التنفيذية في AQnbtStore؛ هذا الالتزام في AQ_MGU يحدث هذه الوثيقة وحدها.
