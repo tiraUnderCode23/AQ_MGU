@@ -4,7 +4,17 @@
 
 تنفيذ Evo مستقل في [AQnbtStore](https://github.com/tiraUnderCode23/AQnbtStore)، والهدف **NBT Evo / HU_NBT2 / ARMv7 / QNX 6.5**. يحفظ هذا الملف روابط التقدم؛ تطبيقات MGU وفهارسها وأصولها وحزمها لم تتغير.
 
-## أحدث دفعة: Bimmer Pass وSystem Monitor — 29 نوفمبر 2026
+## أولوية التنفيذ الحالية: اختبار الأدوات، مع استبعاد الألعاب
+
+طلب المالك متابعة تثبيت التطبيقات الخدمية وتجربة إقلاعها ووظائفها على محاكي NBT Evo العادي. حُفظت نقطة التقدم [f7d6bcb4](https://github.com/tiraUnderCode23/AQnbtStore/commit/f7d6bcb4d195d1449314ff7b84d2aff8501eddcb) على فرعي AQnbtStore. تحدد [خطة الاختبار](https://github.com/tiraUnderCode23/AQnbtStore/blob/f7d6bcb4d195d1449314ff7b84d2aff8501eddcb/reports/UTILITY_EMULATOR_TEST_PLAN_AR.md) ثمانية تطبيقات: Storage وSystem Monitor وBimmer Pass وLights وFlap وAmbient وDPF وG21 Ambient. تحافظ [الأولوية الحالية في GOAL](https://github.com/tiraUnderCode23/AQnbtStore/blob/f7d6bcb4d195d1449314ff7b84d2aff8501eddcb/GOAL.md) على هذا النطاق، وتؤجل قائمة النقل الجديدة إلى ما بعد دورة الاختبارات.
+
+تثبت [نتيجة أول محاولتين](https://github.com/tiraUnderCode23/AQnbtStore/blob/f7d6bcb4d195d1449314ff7b84d2aff8501eddcb/reports/validation/utility-emulator-campaign-20261129-first-two.json) تثبيت AQ Lights وAQ Storage في نسختي RAM مستقلتين على Windows، وقراءة أحجام الملفات الأربعة عبر مساري HMI. اكتشف HMI manifest في المحاولتين ثم رفض الإضافة برسالة `Plugin is not allowed`. نجحت دورة دوران iDrive والدخول إلى ConnectedDrive والعودة في محاولة Lights؛ لم يظهر التطبيق. وقع SIGSEGV في HmiMain3D أثناء محاولة Storage بعد رفضه، دون دليل على تحميل مكتبة التطبيق. تبقى وظائف التطبيق وإعادة فتحه غير مختبرة عند هذه المرحلة.
+
+أُضيف [محوّل الحزم المستقلة](https://github.com/tiraUnderCode23/AQnbtStore/blob/f7d6bcb4d195d1449314ff7b84d2aff8501eddcb/tools/stage_standalone_emulator_plugin.py) لتجهيز حزم Storage وMonitor وPass المجمدة مع تثبيت الهوية والموصل وبصمات المصادر والملفات. اجتاز [19/19 اختباراً اصطناعياً](https://github.com/tiraUnderCode23/AQnbtStore/blob/f7d6bcb4d195d1449314ff7b84d2aff8501eddcb/reports/validation/standalone-emulator-stage-tests-20261129.json). تحققت نقطة الحفظ من ثبات 161 مدخل مصدر native؛ لا تعني هذه الاختبارات قبول تحميل التطبيقات.
+
+المحاولات الست الباقية قيد الاستكمال، ويُحضّر اختبار QNX مستقل عادي لكود القراءة والحفظ. لهذا البرنامج نتيجة منفصلة عن قبول واجهات HMI؛ لا يُعد مُنفذاً على الضيف في نقطة الحفظ الحالية. يغيّر تحديث AQ_MGU وثيقة المتابعة هذه وحدها.
+
+## دفعة Bimmer Pass وSystem Monitor السابقة — 29 نوفمبر 2026
 
 دُفعت نقطة التنفيذ [577cf326](https://github.com/tiraUnderCode23/AQnbtStore/commit/577cf3264b755a861b3e542c6ed0187ef34d93da) إلى فرعي العمل في AQnbtStore. تشمل 107 ملفات متغيرة، منها **83 ملفاً عاماً للتطبيقين الجديدين**. أصبح بالمشروع 11 نواة مختبرة و11 مكتبة ARM في ست حزم؛ عشرة تطبيقات من جرد المصدر وAQ Lights إضافي. يبقى كامل جرد الـ214 وقيود كل تطبيق محفوظاً.
 
@@ -23,7 +33,7 @@
 
 [تقرير الدفعة الكامل](https://github.com/tiraUnderCode23/AQnbtStore/blob/577cf3264b755a861b3e542c6ed0187ef34d93da/reports/VEHICLE_PASS_SYSTEM_MONITOR_AR.md) و[Draft PR #1](https://github.com/tiraUnderCode23/AQnbtStore/pull/1) يتيحان مراجعة العمل. يحدّث هذا الالتزام في AQ_MGU **هذه الوثيقة وحدها**؛ تبقى تطبيقات MGU وتوزيعاتها دون تعديل.
 
-## أحدث متابعة للمحاكي والعمل
+## متابعة المحاكي السابقة
 
 حُفظت متابعة التشغيل في [4a51ef56](https://github.com/tiraUnderCode23/AQnbtStore/commit/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5) على فرعي العمل في AQnbtStore. أضيفت أدوات تحضير صور المالك وتشغيل Windows ومراقب HMI وإدخال iDrive وتغليف حزمة اختبار مستقلة. نجحت **23/23** اختبارات التحضير و**6/6** اختبارات المراقب؛ تحفظ البصمات حدود ما اختبرته الأدوات وما شُغّل داخل الضيف.
 
