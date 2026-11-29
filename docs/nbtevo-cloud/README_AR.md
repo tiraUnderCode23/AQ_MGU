@@ -85,3 +85,12 @@
 - [4a51ef56](https://github.com/tiraUnderCode23/AQnbtStore/commit/4a51ef56e3cd4bb17ae3dadccbb53387d83c2cf5): أدوات Windows القابلة لإعادة الاستخدام، وأدلة رفض الإضافة وعزل التعطل والعودة إلى جلسة HMI العاملة.
 
 مصدر النقل AQ_MGU مثبت عند `abb478abc1a187c2b26f7d8bd76ebb769b241b71`. لا يتضمن هذا التحديث أي تعديل لوظائف MGU.
+
+
+## تثبيت أداة البناء وأولوية التطبيقات — 29 نوفمبر 2026
+
+حُفظت نقطة NBT Evo الجديدة [`af15e7b62f67f3fbe0c2e13e5e9a678005ce12d1`](https://github.com/tiraUnderCode23/AQnbtStore/commit/af15e7b62f67f3fbe0c2e13e5e9a678005ce12d1) على فرعي العمل. تضم 28 ملفاً لأداة بناء تطبيقات مستقلة على Windows، وعقود ABI وفحص manifest/connector/XML/ZIP، ومصادر الدعم وإشعاراتها، و17 اختباراً ناجحاً مرتبطاً ببصمات النسخة المجمدة. [وصفة الاستخدام](https://github.com/tiraUnderCode23/AQnbtStore/blob/af15e7b62f67f3fbe0c2e13e5e9a678005ce12d1/tools/STANDALONE_NATIVE_BUILD.md) و[إيصال الاختبارات](https://github.com/tiraUnderCode23/AQnbtStore/blob/af15e7b62f67f3fbe0c2e13e5e9a678005ce12d1/reports/validation/standalone-builder-tests-20261129-v2/receipt.json) محفوظان مع المصدر.
+
+أضيف كذلك [برنامج تحقق مستقل لنواة Backgammon](https://github.com/tiraUnderCode23/AQnbtStore/blob/af15e7b62f67f3fbe0c2e13e5e9a678005ce12d1/reports/validation/backgammon-qnx-core-probe-20261129/README_AR.md): 100,438 تحققاً على Windows، وELF ARM/QNX عادي مع CRT الأصلي دون تبعيات HMI. بُني وفُحص ساكناً، وحالته `NOT_RUN_ON_GUEST`؛ لا يمثل تحميل التطبيق داخل الوحدة.
+
+طبق توجيه المالك الأحدث بإبقاء المحاكي العادي العامل، وإيقاف تجارب الإقلاع والرسم الإضافية خلال هذه المرحلة، وتخصيص العمل لنقل التطبيقات ومراجعتها وبنائها. بدأ منفذا `ab_storage` و`bimmer_blocks` داخل AQnbtStore؛ ستضاف نتائج حزمتيهما عند حفظهما في نقطة مستقلة. يبقى هذا التحديث في AQ_MGU توثيق متابعة فقط، دون تعديل تطبيقاته أو توزيعها.
